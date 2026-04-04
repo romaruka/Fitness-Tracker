@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin – Users</title>
+    <style>
+        body { font-family: Arial; margin: 0; background: #f5f7fa; }
+
+        .header {
+            background: #4facfe;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header a {
+            color: white;
+            text-decoration: none;
+            background: rgba(0,0,0,0.2);
+            padding: 8px 14px;
+            border-radius: 6px;
+            margin-left: 10px;
+        }
+
+        .header a:hover { background: rgba(0,0,0,0.35); }
+
+        .container { padding: 40px; }
+
+        .btn-create {
+            display: inline-block;
+            background: #43e97b;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .btn-create:hover { background: #30c764; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background: #4facfe;
+            color: white;
+            padding: 14px;
+            text-align: left;
+        }
+
+        td { padding: 12px 14px; border-bottom: 1px solid #eee; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: #f0f8ff; }
+
+        .badge {
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .badge-admin { background: #ff5e57; color: white; }
+        .badge-user  { background: #4facfe; color: white; }
+
+        .btn-edit {
+            background: #4facfe;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 4px;
+            text-decoration: none;
+            margin-right: 5px;
+            font-size: 13px;
+        }
+
+        .btn-delete {
+            background: #ff5e57;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .btn-edit:hover   { background: #3b8eea; }
+        .btn-delete:hover { background: #e04842; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h2>⚙️ Admin Panel – Users</h2>
+    <div>
+        <a th:href="@{/home}">🏠 Home</a>
+        <a th:href="@{/logout}">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <a class="btn-create" th:href="@{/admin/create}">+ Add User</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Role</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="user : ${users}">
+                <td th:text="${user.id}"></td>
+                <td th:text="${user.username}"></td>
+                <td>
+                    <span th:if="${user.role == 'ADMIN'}" class="badge badge-admin">ADMIN</span>
+                    <span th:if="${user.role == 'USER'}"  class="badge badge-user">USER</span>
+                </td>
+                <td>
+                    <a class="btn-edit"   th:href="@{/admin/edit/{id}(id=${user.id})}">✏️ Edit</a>
+                    <a class="btn-delete" th:href="@{/admin/delete/{id}(id=${user.id})}"
+                       onclick="return confirm('Delete this user?')">🗑️ Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Register</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #43e97b, #38f9d7);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            width: 320px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h1 { margin-bottom: 20px; }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            box-sizing: border-box;
+        }
+
+        input.error-field { border-color: #ff5e57; }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #43e97b;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover { background: #30c764; }
+
+        .link {
+            margin-top: 15px;
+            display: block;
+            color: #43e97b;
+            text-decoration: none;
+        }
+
+        /* Ошибки */
+        .error-msg {
+            color: #ff5e57;
+            font-size: 12px;
+            text-align: left;
+            margin-top: -5px;
+            margin-bottom: 5px;
+        }
+
+        .alert-error {
+            background: #ffe0de;
+            color: #cc0000;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Register</h1>
+
+    <div class="alert-error" th:if="${error}" th:text="${error}"></div>
+
+    <form method="post" action="/register" th:object="${user}">
+
+        <input th:field="*{username}"
+               th:classappend="${#fields.hasErrors('username')} ? 'error-field'"
+               placeholder="Username (min 3 chars)" />
+        <div class="error-msg" th:if="${#fields.hasErrors('username')}"
+             th:errors="*{username}"></div>
+
+        <input type="password"
+               th:field="*{password}"
+               th:classappend="${#fields.hasErrors('password')} ? 'error-field'"
+               placeholder="Password (min 6 chars)" />
+        <div class="error-msg" th:if="${#fields.hasErrors('password')}"
+             th:errors="*{password}"></div>
+
+        <button type="submit">Create Account</button>
+    </form>
+
+    <a class="link" href="/login">Back to login</a>
+</div>
+
+</body>
+</html>

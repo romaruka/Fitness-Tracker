@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercises</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: Arial; margin: 0; background: #f5f7fa; }
+        .header {
+            background: #4facfe; color: white;
+            padding: 18px 30px; display: flex;
+            justify-content: space-between; align-items: center;
+        }
+        .header nav a {
+            color: white; text-decoration: none;
+            margin-left: 15px; padding: 7px 14px;
+            border-radius: 6px; background: rgba(0,0,0,0.15);
+        }
+        .header nav a:hover { background: rgba(0,0,0,0.3); }
+        .container { padding: 30px; }
+
+        .filters { display: flex; gap: 10px; margin-bottom: 25px; flex-wrap: wrap; }
+        .filters a {
+            padding: 8px 18px; border-radius: 20px;
+            text-decoration: none; background: white;
+            color: #555; box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+        .filters a.active, .filters a:hover { background: #4facfe; color: white; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .card {
+            background: white; padding: 20px;
+            border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+        .card h4 { margin: 0 0 8px; color: #2c3e50; font-size: 17px; }
+        .card .cat {
+            display: inline-block; padding: 3px 10px;
+            border-radius: 12px; font-size: 12px;
+            background: #e8f4fd; color: #2980b9;
+            margin-bottom: 10px;
+        }
+        .card p { color: #666; font-size: 14px; margin: 0 0 10px; }
+        .card .sets { font-size: 13px; color: #888; }
+        .empty { text-align: center; padding: 60px; color: #aaa; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h2>🏋️ Fitness Tracker</h2>
+    <nav>
+        <a href="/home">Home</a>
+        <a href="/workouts">Workouts</a>
+        <a href="/exercises">Exercises</a>
+        <a href="/goals">Goals</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</div>
+
+<div class="container">
+    <h2>📋 Exercise Library</h2>
+
+    <div class="filters">
+        <a href="/exercises" th:classappend="${selectedCategory == ''} ? 'active'">All</a>
+        <a href="/exercises?category=Chest"       th:classappend="${selectedCategory == 'Chest'}       ? 'active'">💪 Chest</a>
+        <a href="/exercises?category=Back"        th:classappend="${selectedCategory == 'Back'}        ? 'active'">🔙 Back</a>
+        <a href="/exercises?category=Legs"        th:classappend="${selectedCategory == 'Legs'}        ? 'active'">🦵 Legs</a>
+        <a href="/exercises?category=Shoulders"   th:classappend="${selectedCategory == 'Shoulders'}   ? 'active'">🏋️ Shoulders</a>
+        <a href="/exercises?category=Cardio"      th:classappend="${selectedCategory == 'Cardio'}      ? 'active'">🏃 Cardio</a>
+        <a href="/exercises?category=Core"        th:classappend="${selectedCategory == 'Core'}        ? 'active'">🎯 Core</a>
+    </div>
+
+    <div class="grid" th:if="${!exercises.isEmpty()}">
+        <div class="card" th:each="ex : ${exercises}">
+            <h4 th:text="${ex.name}"></h4>
+            <span class="cat" th:text="${ex.category}"></span>
+            <p th:text="${ex.description}"></p>
+            <div class="sets"
+                 th:text="'Sets: ' + ${ex.defaultSets} + ' × ' + ${ex.defaultReps} + ' reps'"></div>
+        </div>
+    </div>
+
+    <div class="empty" th:if="${exercises.isEmpty()}">
+        <p>No exercises found in this category.</p>
+    </div>
+</div>
+</body>
+</html>
